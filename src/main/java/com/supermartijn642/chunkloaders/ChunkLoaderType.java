@@ -3,9 +3,9 @@ package com.supermartijn642.chunkloaders;
 import com.supermartijn642.core.block.BaseBlockEntityType;
 import com.supermartijn642.core.block.BlockShape;
 import com.supermartijn642.core.item.BaseBlockItem;
-import com.supermartijn642.core.item.ItemProperties;
 import com.supermartijn642.core.registry.RegistrationHandler;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -126,7 +126,12 @@ public enum ChunkLoaderType {
         if(this.block == null)
             throw new IllegalStateException("Blocks must be registered before registering items!");
 
-        this.item = new BaseBlockItem(this.block, ItemProperties.create().group(ChunkLoaders.GROUP));
+        this.item = new BaseBlockItem(this.block, new Item.Properties()) {
+            @Override
+            public boolean isInCreativeGroup(CreativeModeTab group){
+                return group == ChunkLoaders.GROUP;
+            }
+        };
         helper.register(this.registryName, this.item);
     }
 }
