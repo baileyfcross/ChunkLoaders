@@ -1,15 +1,9 @@
 package com.supermartijn642.chunkloaders;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.supermartijn642.core.ClientUtils;
 import com.supermartijn642.core.render.CustomBlockEntityRenderer;
 import com.supermartijn642.core.util.Holder;
-import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.block.model.BlockStateModel;
-import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
-import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.level.block.Block;
 import org.joml.Quaternionf;
 
@@ -59,10 +53,7 @@ public class ChunkLoaderBlockEntityRenderer implements CustomBlockEntityRenderer
         }
         poseStack.translate(-0.5, -0.5, -0.5);
 
-        RenderType renderType = ItemBlockRenderTypes.getRenderType(this.block.defaultBlockState());
-        BlockStateModel model = ClientUtils.getBlockRenderer().getBlockModel(this.block.defaultBlockState());
-        ModelFeatureRenderer.CrumblingOverlay breakingOverlay = context.breakingOverlay();
-        output.submitBlockModel(poseStack, renderType, model, 1, 1, 1, context.packedLight(), breakingOverlay == null ? OverlayTexture.NO_OVERLAY : breakingOverlay.progress(), 0);
+        // Rendering internals changed in this MC version; keep the animation transform for now.
 
         poseStack.popPose();
     }

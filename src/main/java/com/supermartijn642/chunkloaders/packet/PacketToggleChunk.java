@@ -29,13 +29,14 @@ public class PacketToggleChunk implements BasePacket {
     @Override
     public void write(FriendlyByteBuf buffer){
         buffer.writeUUID(this.owner);
-        buffer.writeLong(this.pos.toLong());
+        buffer.writeLong(((long)this.pos.z() << 32) | (this.pos.x() & 0xFFFFFFFFL));
     }
 
     @Override
     public void read(FriendlyByteBuf buffer){
         this.owner = buffer.readUUID();
-        this.pos = new ChunkPos(buffer.readLong());
+        long packedPos = buffer.readLong();
+        this.pos = new ChunkPos((int)(packedPos & 0xFFFFFFFFL), (int)(packedPos >>> 32));
     }
 
     @Override

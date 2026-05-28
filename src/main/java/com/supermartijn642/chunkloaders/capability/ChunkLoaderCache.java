@@ -26,7 +26,7 @@ public class ChunkLoaderCache {
         if(owner == null)
             throw new IllegalArgumentException("Owner must not be null!");
         this.chunkLoaderPos = pos;
-        this.chunkPos = new ChunkPos(pos);
+        this.chunkPos = new ChunkPos(pos.getX() >> 4, pos.getZ() >> 4);
         this.chunkLoaderType = type;
         this.owner = owner;
     }

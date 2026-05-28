@@ -1,4 +1,2 @@
-accessWidener v1 named
-
-# ChunkMap
-accessible method net/minecraft/server/level/ChunkMap anyPlayerCloseEnoughForSpawning (Lnet/minecraft/world/level/ChunkPos;)Z
+accessWidener	v1	official
+accessible	method	net/minecraft/server/level/ChunkMap	anyPlayerCloseEnoughForSpawning	(Lnet/minecraft/world/level/ChunkPos;)Z

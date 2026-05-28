@@ -1,5 +1,5 @@
 plugins {
-    id "fabric-loom" version "1.14-SNAPSHOT"
+    id "net.fabricmc.fabric-loom" version "1.14-SNAPSHOT"
     id "me.modmuss50.mod-publish-plugin" version "0.5.2"
 }
 
@@ -31,18 +31,17 @@ dependencies {
     // Minecraft
     minecraft "com.mojang:minecraft:${minecraft_version}"
     // Official mappings
-    mappings loom.officialMojangMappings()
+    //mappings loom.officialMojangMappings()
 
     // Fabric Loader
-    modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+    implementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
     // Fabric API
-    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
 
     // Core library
-//    modImplementation "curse.maven:supermartijn642s-core-lib-454372:${core_library_file}"
-    modImplementation "a:supermartijn642corelib:1.1.18-fabric-mc1.21.11"
+    implementation files("libs/supermartijn642corelib-1.2.0-fabric-mc26.1.2.jar")
     // Config library
-    modImplementation "curse.maven:supermartijn642s-config-lib-438332:${config_library_file}"
+    implementation files("libs/supermartijn642configlib-1.2.0-fabric-mc26.1.2.jar")
 
     // Just Enough Items
 //    modRuntimeOnly "curse.maven:jei-238222:${just_enough_items_file}"
@@ -111,7 +110,7 @@ java {
 }
 
 publishMods {
-    file = remapJar.archiveFile
+    file = jar.archiveFile
     displayName = "${mod_name} ${mod_version} for Fabric ${minecraft_suffix.substring(2)}"
     version = project.version
     //noinspection UnnecessaryQualifiedReference
